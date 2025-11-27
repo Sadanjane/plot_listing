@@ -1,0 +1,55 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: plot-listing-ingress
+  namespace: plot-listing
+  annotations:
+    # For cloud providers, uncomment the appropriate ingress class:
+    # kubernetes.io/ingress.class: "nginx"           # For Nginx Ingress
+    # kubernetes.io/ingress.class: "gce"              # For GKE
+    # kubernetes.io/ingress.class: "alb"               # For AWS ALB
+    # kubernetes.io/ingress.class: "azure/application-gateway"  # For Azure
+    # cert-manager.io/cluster-issuer: "letsencrypt-prod"  # For SSL certificates
+spec:
+  # Uncomment and configure for your domain:
+  # tls:
+  #   - hosts:
+  #       - yourdomain.com
+  #       - api.yourdomain.com
+  #     secretName: plot-listing-tls
+  rules:
+    - host: yourdomain.com  # Replace with your domain
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plot-frontend-service
+                port:
+                  number: 80
+    - host: api.yourdomain.com  # Replace with your API domain
+      http:
+        paths:
+          - path: /listings
+            pathType: Prefix
+            backend:
+              service:
+                name: listing-service
+                port:
+                  number: 5001
+          - path: /inquiries
+            pathType: Prefix
+            backend:
+              service:
+                name: inquiry-service
+                port:
+                  number: 5002
+          - path: /analytics
+            pathType: Prefix
+            backend:
+              service:
+                name: analytics-service
+                port:
+                  number: 5003
+

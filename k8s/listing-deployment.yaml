@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: listing-service
+  namespace: plot-listing
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: listing-service
+  template:
+    metadata:
+      labels:
+        app: listing-service
+    spec:
+      containers:
+        - name: listing-service
+          image: ghcr.io/Sadanjane/listing-service:latest
+          ports:
+            - containerPort: 5001
+          env:
+            - name: POSTGRES_USER
+              value: "postgres"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+            - name: POSTGRES_HOST
+              value: "postgres"
+            - name: POSTGRES_DB
+              value: "plot_listing"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: listing-service
+  namespace: plot-listing
+spec:
+  selector:
+    app: listing-service
+  ports:
+    - port: 5001
+      targetPort: 5001
+  type: ClusterIP

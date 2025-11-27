@@ -1,2 +1,2 @@
-FROM nginx:aplpine
-copy . /usr/share/nginx/html
+FROM nginx:alpine
+COPY . /usr/share/nginx/html

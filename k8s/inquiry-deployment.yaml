@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inquiry-service
+  namespace: plot-listing
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inquiry-service
+  template:
+    metadata:
+      labels:
+        app: inquiry-service
+    spec:
+      containers:
+        - name: inquiry-service
+          image: ghcr.io/Sadanjane/inquiry-service:latest
+          ports:
+            - containerPort: 5002
+          env:
+            - name: POSTGRES_USER
+              value: "postgres"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+            - name: POSTGRES_HOST
+              value: "postgres"
+            - name: POSTGRES_DB
+              value: "plot_listing"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inquiry-service
+  namespace: plot-listing
+spec:
+  selector:
+    app: inquiry-service
+  ports:
+    - port: 5002
+      targetPort: 5002
+  type: ClusterIP
