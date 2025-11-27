@@ -13,7 +13,6 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  # Replace with your GitHub username or organization
   IMAGE_PREFIX: ${{ github.repository_owner }}
 
 jobs:
